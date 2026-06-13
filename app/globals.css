@@ -1,0 +1,150 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --surface: 255 255 255;
+  --ink: 13 18 32;
+  --muted: 91 104 124;
+  --line: 226 232 240;
+}
+
+.dark {
+  color-scheme: dark;
+  --surface: 11 16 31;
+  --ink: 244 247 251;
+  --muted: 154 166 187;
+  --line: 51 65 85;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    linear-gradient(180deg, rgba(248, 249, 255, 0.9), rgba(255, 255, 255, 0.96)),
+    #ffffff;
+  color: rgb(var(--ink));
+}
+
+.dark body {
+  background:
+    linear-gradient(120deg, rgba(20, 184, 166, 0.1) 0 18%, transparent 18% 100%),
+    linear-gradient(135deg, #06111f 0%, #0b1424 48%, #101217 100%);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+::selection {
+  background: rgba(20, 184, 166, 0.28);
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.64);
+  border: 1px solid rgba(255, 255, 255, 0.52);
+  box-shadow: 0 24px 80px rgba(15, 23, 42, 0.11);
+  backdrop-filter: blur(22px);
+}
+
+.dark .glass {
+  background: rgba(15, 23, 42, 0.58);
+  border-color: rgba(148, 163, 184, 0.19);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.27);
+}
+
+.grid-fade {
+  background-image:
+    linear-gradient(rgba(15, 23, 42, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.055) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: linear-gradient(to bottom, black, transparent 86%);
+}
+
+.dark .grid-fade {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.text-slate-650 {
+  color: #526277;
+}
+
+.kidrove-band {
+  background:
+    linear-gradient(90deg, rgba(138, 72, 232, 0.06) 1px, transparent 1px),
+    linear-gradient(rgba(232, 90, 166, 0.06) 1px, transparent 1px),
+    linear-gradient(135deg, #fff8ee 0%, #f8fbff 52%, #f5fff8 100%);
+  background-size: 44px 44px, 44px 44px, auto;
+}
+
+.circuit-grid {
+  background:
+    linear-gradient(90deg, rgba(8, 145, 178, 0.09) 1px, transparent 1px),
+    linear-gradient(rgba(8, 145, 178, 0.09) 1px, transparent 1px),
+    linear-gradient(135deg, #ecfeff 0%, #fff7ed 48%, #f8fafc 100%);
+  background-size: 54px 54px, 54px 54px, auto;
+}
+
+.circuit-grid::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.24) 45%, rgba(255, 255, 255, 0.9)),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.96));
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+  }
+
+  header,
+  nav,
+  footer,
+  button,
+  select,
+  .no-print {
+    display: none !important;
+  }
+
+  .print-area {
+    box-shadow: none !important;
+    border: 0 !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    padding: 0 !important;
+  }
+
+  .glass {
+    background: #ffffff !important;
+    box-shadow: none !important;
+    border-color: #e2e8f0 !important;
+  }
+}
